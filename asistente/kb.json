@@ -33,7 +33,7 @@
   "a": "No. El documento se arma en el mismo equipo y los datos del paciente no se guardan ni se envían a ningún lado. Al descargar el PDF, los datos del paciente se borran del formulario para el siguiente.",
   "link": "",
   "lt": "",
-  "pub": "Todos"
+  "pub": "Doctores, Radiología"
  },
  {
   "cat": "Consentimientos",
@@ -60,7 +60,7 @@
   "a": "Instale el controlador oficial de Huion para la H420X, active \"Windows Ink\" en el programa de Huion y deje el área de trabajo en pantalla completa. En el programa use el botón \"Firmar en grande\" para firmar con toda la tableta.",
   "link": "",
   "lt": "",
-  "pub": "Todos"
+  "pub": "Doctores, Radiología, Sistemas"
  },
  {
   "cat": "Soporte",
@@ -78,7 +78,7 @@
   "a": "Revise la carpeta Descargas del computador y la barra de descargas del navegador. Si el navegador bloqueó la descarga, permítala y vuelva a generar el documento (los datos del paciente se borran al descargar, así que habrá que llenarlos de nuevo).",
   "link": "",
   "lt": "",
-  "pub": "Todos"
+  "pub": "Doctores, Radiología"
  },
  {
   "cat": "Soporte",
@@ -96,7 +96,7 @@
   "a": "IECO atiende entre semana hasta las 6:00 p. m.",
   "link": "",
   "lt": "",
-  "pub": "Call center"
+  "pub": "Call center, Recepción"
  },
  {
   "cat": "Horarios",
@@ -114,7 +114,7 @@
   "a": "La urgencia en IECO atiende solo dolor, inflamación y sangrado, y no aplica para todos los convenios: verifique el convenio del paciente. Para cualquier otro tratamiento el paciente debe agendar cita.",
   "link": "",
   "lt": "",
-  "pub": "Call center"
+  "pub": "Call center, Recepción"
  },
  {
   "cat": "Agendamiento",
@@ -123,7 +123,7 @@
   "a": "La actualización de datos se pide solo en citas de primera vez. En los controles no se pide, porque demora el proceso.",
   "link": "",
   "lt": "",
-  "pub": "Call center"
+  "pub": "Call center, Recepción"
  },
  {
   "cat": "Radiología",
@@ -132,7 +132,7 @@
   "a": "Las tomografías (TAC) de cara y senos paranasales (craneofacial) se hacen únicamente en la sede Calle 96.",
   "link": "",
   "lt": "",
-  "pub": "Call center"
+  "pub": "Call center, Recepción, Radiología"
  },
  {
   "cat": "Radiología",
@@ -141,7 +141,7 @@
   "a": "Sí. La radiografía panorámica y la RX periapical tienen tarifa especial solo para la sede Soacha. Consulte el valor en la lista de tarifas de radiología 2026.",
   "link": "",
   "lt": "",
-  "pub": "Call center"
+  "pub": "Call center, Recepción, Radiología"
  },
  {
   "cat": "Radiología",
@@ -150,7 +150,7 @@
   "a": "La lista de tarifas de radiología 2026 tiene cuatro columnas de precio: Particular, PBS, Medisanitas RX y Colsanitas RX. Busque el servicio y tome el valor de la columna que corresponda al paciente.",
   "link": "",
   "lt": "",
-  "pub": "Call center"
+  "pub": "Call center, Recepción, Radiología"
  },
  {
   "cat": "Mensajes",
@@ -168,6 +168,348 @@
   "a": "Avise de inmediato a Sistemas al correo sistemas@ieco.com.co o al 601 241 5533, y diga qué falla (Wolkvox, diadema, internet o computador) y desde qué puesto.",
   "link": "",
   "lt": "",
+  "pub": "Call center, Sistemas"
+ },
+ {
+  "cat": "Consentimientos",
+  "q": "¿Qué consentimientos hay de Higiene Oral?",
+  "alt": "consentimientos Higiene Oral; lista consentimientos Higiene Oral; formatos Higiene Oral",
+  "a": "En el programa hay 2 consentimientos de Higiene Oral: Aplicación de sellantes; Promoción y mantenimiento.",
+  "link": "https://vdmarketingieco-web.github.io/consentimientos/",
+  "lt": "Diligenciar en línea",
+  "pub": "Doctores"
+ },
+ {
+  "cat": "Consentimientos",
+  "q": "¿Qué consentimientos hay de Odontología General?",
+  "alt": "consentimientos Odontología General; lista consentimientos Odontología General; formatos Odontología General",
+  "a": "En el programa hay 9 consentimientos de Odontología General: Aplicación de sellantes; Control; Exodoncia simple o quirúrgica; Lectura de radiografía odontológica; Operatoria ionomero de vidrio y/o resina; Prescripción médica; Primera vez; Promoción y mantenimiento; Pulpectomía y/o pulpotomía.",
+  "link": "https://vdmarketingieco-web.github.io/consentimientos/",
+  "lt": "Diligenciar en línea",
+  "pub": "Doctores"
+ },
+ {
+  "cat": "Consentimientos",
+  "q": "¿Qué consentimientos hay de Cirugía Oral y Maxilofacial?",
+  "alt": "consentimientos Cirugía Oral y Maxilofacial; lista consentimientos Cirugía Oral y Maxilofacial; formatos Cirugía Oral y Maxilofacial",
+  "a": "En el programa hay 7 consentimientos de Cirugía Oral y Maxilofacial: Cirugía de tejidos blandos orales; Cirugía dentoalveolar; Cirugía para el manejo de infecciones odontogénicas; Cirugía reconstructiva oroantral o oronasal; Consulta de control por cirugía; Consulta de primera vez cirugía; Implantología oral.",
+  "link": "https://vdmarketingieco-web.github.io/consentimientos/",
+  "lt": "Diligenciar en línea",
+  "pub": "Doctores"
+ },
+ {
+  "cat": "Consentimientos",
+  "q": "¿Qué consentimientos hay de Endodoncia?",
+  "alt": "consentimientos Endodoncia; lista consentimientos Endodoncia; formatos Endodoncia",
+  "a": "En el programa hay 12 consentimientos de Endodoncia: Apexificación; Blanqueamiento interno; Consulta de control por endodoncia; Consulta de primera vez por endodoncia; Curetaje apical y apicectomía; Desobturación de conductos; Manejo de perforaciones y accidentes endodónticos; Regeneración pulpar; Remoción de retenedor intrarradicular; Retratamiento endodóntico; Tratamiento endodóntico convencional; Tratamiento endodóntico en trauma dentoalveolar.",
+  "link": "https://vdmarketingieco-web.github.io/consentimientos/",
+  "lt": "Diligenciar en línea",
+  "pub": "Doctores"
+ },
+ {
+  "cat": "Consentimientos",
+  "q": "¿Qué consentimientos hay de Odontopediatría?",
+  "alt": "consentimientos Odontopediatría; lista consentimientos Odontopediatría; formatos Odontopediatría",
+  "a": "En el programa hay 10 consentimientos de Odontopediatría: Aplicación de sellantes; Control; Exodoncia simple o quirúrgica; Lectura de radiografía odontológica; Manejo conductual en odontopediatría; Operatoria ionomero de vidrio y/o resina; Prescripción médica; Primera vez; Promoción y mantenimiento; Pulpectomía y/o pulpotomía.",
+  "link": "https://vdmarketingieco-web.github.io/consentimientos/",
+  "lt": "Diligenciar en línea",
+  "pub": "Doctores"
+ },
+ {
+  "cat": "Consentimientos",
+  "q": "¿Qué consentimientos hay de Ortodoncia · Aparato de Retención?",
+  "alt": "consentimientos Ortodoncia · Aparato de Retención; lista consentimientos Ortodoncia · Aparato de Retención; formatos Ortodoncia · Aparato de Retención",
+  "a": "En el programa hay 2 consentimientos de Ortodoncia · Aparato de Retención: Entrega y adaptación de aparato de retención; Toma de impresiones para aparato de retención.",
+  "link": "https://vdmarketingieco-web.github.io/consentimientos/",
+  "lt": "Diligenciar en línea",
+  "pub": "Doctores"
+ },
+ {
+  "cat": "Consentimientos",
+  "q": "¿Qué consentimientos hay de Ortodoncia?",
+  "alt": "consentimientos Ortodoncia; lista consentimientos Ortodoncia; formatos Ortodoncia",
+  "a": "En el programa hay 3 consentimientos de Ortodoncia: Control ortodoncia; Primera vez ortodoncia; Tracción ortodóntica de dientes incluidos.",
+  "link": "https://vdmarketingieco-web.github.io/consentimientos/",
+  "lt": "Diligenciar en línea",
+  "pub": "Doctores"
+ },
+ {
+  "cat": "Consentimientos",
+  "q": "¿Qué consentimientos hay de Ortodoncia · Ortodoncia con Alineadores?",
+  "alt": "consentimientos Ortodoncia · Ortodoncia con Alineadores; lista consentimientos Ortodoncia · Ortodoncia con Alineadores; formatos Ortodoncia · Ortodoncia con Alineadores",
+  "a": "En el programa hay 3 consentimientos de Ortodoncia · Ortodoncia con Alineadores: Control de ortodoncia con alineadores; Entrega y adaptación de alineadores ortodónticos; Toma de registros para ortodoncia con alineadores.",
+  "link": "https://vdmarketingieco-web.github.io/consentimientos/",
+  "lt": "Diligenciar en línea",
+  "pub": "Doctores"
+ },
+ {
+  "cat": "Consentimientos",
+  "q": "¿Qué consentimientos hay de Ortodoncia · Ortodoncia Correctiva?",
+  "alt": "consentimientos Ortodoncia · Ortodoncia Correctiva; lista consentimientos Ortodoncia · Ortodoncia Correctiva; formatos Ortodoncia · Ortodoncia Correctiva",
+  "a": "En el programa hay 4 consentimientos de Ortodoncia · Ortodoncia Correctiva: Cementación de brackets y bandas (aparatología fija) colocación y activación de arcos; Controles y ajustes de ortodoncia fija; Reparación de ortodoncia fija (recementación de bracket); Retiro de aparatología fija.",
+  "link": "https://vdmarketingieco-web.github.io/consentimientos/",
+  "lt": "Diligenciar en línea",
+  "pub": "Doctores"
+ },
+ {
+  "cat": "Consentimientos",
+  "q": "¿Qué consentimientos hay de Ortodoncia · Ortodoncia Preventiva?",
+  "alt": "consentimientos Ortodoncia · Ortodoncia Preventiva; lista consentimientos Ortodoncia · Ortodoncia Preventiva; formatos Ortodoncia · Ortodoncia Preventiva",
+  "a": "En el programa hay 4 consentimientos de Ortodoncia · Ortodoncia Preventiva: Cementación o instalación de aparato ortodóntico preventivo; Control de ortodoncia preventiva; Entrega y adaptación de aparato ortodóntico preventivo; Toma de impresión ortodoncia preventiva.",
+  "link": "https://vdmarketingieco-web.github.io/consentimientos/",
+  "lt": "Diligenciar en línea",
+  "pub": "Doctores"
+ },
+ {
+  "cat": "Consentimientos",
+  "q": "¿Qué consentimientos hay de Periodoncia?",
+  "alt": "consentimientos Periodoncia; lista consentimientos Periodoncia; formatos Periodoncia",
+  "a": "En el programa hay 11 consentimientos de Periodoncia: Alisado radicular a campo abierto; Alisado radicular a campo cerrado; Aumento de corona clínica; Consulta de control por periodoncia; Consulta de primera vez periodoncia; Curetaje a campo abierto; Curetaje a campo cerrado; Drenaje de colección temporal; Gingivectomía; Plastia mucogingival; Plastia preprotésica.",
+  "link": "https://vdmarketingieco-web.github.io/consentimientos/",
+  "lt": "Diligenciar en línea",
+  "pub": "Doctores"
+ },
+ {
+  "cat": "Consentimientos",
+  "q": "¿Qué consentimientos hay de Rehabilitación Oral · Carillas?",
+  "alt": "consentimientos Rehabilitación Oral · Carillas; lista consentimientos Rehabilitación Oral · Carillas; formatos Rehabilitación Oral · Carillas",
+  "a": "En el programa hay 10 consentimientos de Rehabilitación Oral · Carillas: Aplicación de anestesia local; Cementación de carillas; Control de carillas; Elaboración directa de carillas en resina; Preparación dental para carillas; Prueba clínica de carillas; Registro de mordida para carillas; Selección de color para carillas; Temporalización de carillas; Toma de impresión para carillas.",
+  "link": "https://vdmarketingieco-web.github.io/consentimientos/",
+  "lt": "Diligenciar en línea",
+  "pub": "Doctores"
+ },
+ {
+  "cat": "Consentimientos",
+  "q": "¿Qué consentimientos hay de Rehabilitación Oral?",
+  "alt": "consentimientos Rehabilitación Oral; lista consentimientos Rehabilitación Oral; formatos Rehabilitación Oral",
+  "a": "En el programa hay 2 consentimientos de Rehabilitación Oral: Consulta de control por rehabilitación oral; Consulta de primera vez por rehabilitación oral.",
+  "link": "https://vdmarketingieco-web.github.io/consentimientos/",
+  "lt": "Diligenciar en línea",
+  "pub": "Doctores"
+ },
+ {
+  "cat": "Consentimientos",
+  "q": "¿Qué consentimientos hay de Rehabilitación Oral · Coronas?",
+  "alt": "consentimientos Rehabilitación Oral · Coronas; lista consentimientos Rehabilitación Oral · Coronas; formatos Rehabilitación Oral · Coronas",
+  "a": "En el programa hay 10 consentimientos de Rehabilitación Oral · Coronas: Aplicación de anestesia local; Cementación de corona; Control de corona; Impresión definitiva para corona; Preparación dental para corona; Prueba clínica de corona; Registro de mordida para corona; Retiro de corona; Selección de color para corona; Temporalización para corona.",
+  "link": "https://vdmarketingieco-web.github.io/consentimientos/",
+  "lt": "Diligenciar en línea",
+  "pub": "Doctores"
+ },
+ {
+  "cat": "Consentimientos",
+  "q": "¿Qué consentimientos hay de Rehabilitación Oral · Incrustaciones Dentales?",
+  "alt": "consentimientos Rehabilitación Oral · Incrustaciones Dentales; lista consentimientos Rehabilitación Oral · Incrustaciones Dentales; formatos Rehabilitación Oral · Incrustaciones Dentales",
+  "a": "En el programa hay 8 consentimientos de Rehabilitación Oral · Incrustaciones Dentales: Aplicación de anestesia local; Cementación de incrustación dental; Control de incrustación dental; Impresión para incrustación dental; Preparación de cavidad para incrustación dental; Prueba clínica de incrustación dental; Registro de mordida para incrustación dental; Temporalización para incrustación dental.",
+  "link": "https://vdmarketingieco-web.github.io/consentimientos/",
+  "lt": "Diligenciar en línea",
+  "pub": "Doctores"
+ },
+ {
+  "cat": "Consentimientos",
+  "q": "¿Qué consentimientos hay de Rehabilitación Oral · Núcleo?",
+  "alt": "consentimientos Rehabilitación Oral · Núcleo; lista consentimientos Rehabilitación Oral · Núcleo; formatos Rehabilitación Oral · Núcleo",
+  "a": "En el programa hay 5 consentimientos de Rehabilitación Oral · Núcleo: Aplicación de anestesia local; Cementación de núcleo colado; Impresión de conducto para núcleo colado; Preparación de conducto para núcleo colado; Prueba clínica de núcleo colado.",
+  "link": "https://vdmarketingieco-web.github.io/consentimientos/",
+  "lt": "Diligenciar en línea",
+  "pub": "Doctores"
+ },
+ {
+  "cat": "Consentimientos",
+  "q": "¿Qué consentimientos hay de Rehabilitación Oral · Placa Neuromiorrelajante?",
+  "alt": "consentimientos Rehabilitación Oral · Placa Neuromiorrelajante; lista consentimientos Rehabilitación Oral · Placa Neuromiorrelajante; formatos Rehabilitación Oral · Placa Neuromiorrelajante",
+  "a": "En el programa hay 4 consentimientos de Rehabilitación Oral · Placa Neuromiorrelajante: Control de placa neuromiorrelajante; Entrega de placa neuromiorrelajante; Impresión y registro de mordida para placa neuromiorrelajante; Prueba y ajustes oclusales de placa neuromiorrelajante.",
+  "link": "https://vdmarketingieco-web.github.io/consentimientos/",
+  "lt": "Diligenciar en línea",
+  "pub": "Doctores"
+ },
+ {
+  "cat": "Consentimientos",
+  "q": "¿Qué consentimientos hay de Rehabilitación Oral · Poste Fibra de Vidrio?",
+  "alt": "consentimientos Rehabilitación Oral · Poste Fibra de Vidrio; lista consentimientos Rehabilitación Oral · Poste Fibra de Vidrio; formatos Rehabilitación Oral · Poste Fibra de Vidrio",
+  "a": "En el programa hay 2 consentimientos de Rehabilitación Oral · Poste Fibra de Vidrio: Aplicación de anestesia local; Poste de fibra de vidrio.",
+  "link": "https://vdmarketingieco-web.github.io/consentimientos/",
+  "lt": "Diligenciar en línea",
+  "pub": "Doctores"
+ },
+ {
+  "cat": "Consentimientos",
+  "q": "¿Qué consentimientos hay de Rehabilitación Oral · Prótesis Fija?",
+  "alt": "consentimientos Rehabilitación Oral · Prótesis Fija; lista consentimientos Rehabilitación Oral · Prótesis Fija; formatos Rehabilitación Oral · Prótesis Fija",
+  "a": "En el programa hay 8 consentimientos de Rehabilitación Oral · Prótesis Fija: Aplicación de anestesia local; Cementación de prótesis fija; Control de prótesis fija; Impresión definitiva para prótesis fija; Preparación de pilares para prótesis fija; Prueba de estructura para prótesis fija; Registro de mordida y selección de color para prótesis fija; Temporalización para prótesis fija.",
+  "link": "https://vdmarketingieco-web.github.io/consentimientos/",
+  "lt": "Diligenciar en línea",
+  "pub": "Doctores"
+ },
+ {
+  "cat": "Consentimientos",
+  "q": "¿Qué consentimientos hay de Rehabilitación Oral · Prótesis Removible?",
+  "alt": "consentimientos Rehabilitación Oral · Prótesis Removible; lista consentimientos Rehabilitación Oral · Prótesis Removible; formatos Rehabilitación Oral · Prótesis Removible",
+  "a": "En el programa hay 5 consentimientos de Rehabilitación Oral · Prótesis Removible: Control de prótesis removible; Entrega de prótesis removible; Prueba de enfilado de dientes para prótesis removible; Prueba de estructura y orientación de rodetes para prótesis removible; Toma de impresión para prótesis removible.",
+  "link": "https://vdmarketingieco-web.github.io/consentimientos/",
+  "lt": "Diligenciar en línea",
+  "pub": "Doctores"
+ },
+ {
+  "cat": "Consentimientos",
+  "q": "¿Qué consentimientos hay de Rehabilitación Oral · Prótesis Sobredentaduras - Implantosoportadas?",
+  "alt": "consentimientos Rehabilitación Oral · Prótesis Sobredentaduras - Implantosoportadas; lista consentimientos Rehabilitación Oral · Prótesis Sobredentaduras - Implantosoportadas; formatos Rehabilitación Oral · Prótesis Sobredentaduras - Implantosoportadas",
+  "a": "En el programa hay 8 consentimientos de Rehabilitación Oral · Prótesis Sobredentaduras - Implantosoportadas: Colocación de aditamentos; Control de sobredentadura implantosoportada; Impresión definitiva sobredentadura; Impresión preliminar sobredentadura; Instalación de sobredentadura; Prueba clínica de sobredentadura; Prueba de enfilado sobredentadura; Relación maxilomandibular.",
+  "link": "https://vdmarketingieco-web.github.io/consentimientos/",
+  "lt": "Diligenciar en línea",
+  "pub": "Doctores"
+ },
+ {
+  "cat": "Consentimientos",
+  "q": "¿Qué consentimientos hay de Rehabilitación Oral · Prótesis Sobreimplantes?",
+  "alt": "consentimientos Rehabilitación Oral · Prótesis Sobreimplantes; lista consentimientos Rehabilitación Oral · Prótesis Sobreimplantes; formatos Rehabilitación Oral · Prótesis Sobreimplantes",
+  "a": "En el programa hay 5 consentimientos de Rehabilitación Oral · Prótesis Sobreimplantes: Colocación de prótesis sobre implantes; Control de prótesis sobre implantes; Impresión definitiva para prótesis sobre implantes; Prueba de estructura para prótesis sobre implantes; Registro maxilomandibular y selección de color.",
+  "link": "https://vdmarketingieco-web.github.io/consentimientos/",
+  "lt": "Diligenciar en línea",
+  "pub": "Doctores"
+ },
+ {
+  "cat": "Consentimientos",
+  "q": "¿Qué consentimientos hay de Rehabilitación Oral · Prótesis Total?",
+  "alt": "consentimientos Rehabilitación Oral · Prótesis Total; lista consentimientos Rehabilitación Oral · Prótesis Total; formatos Rehabilitación Oral · Prótesis Total",
+  "a": "En el programa hay 6 consentimientos de Rehabilitación Oral · Prótesis Total: Control de prótesis total; Entrega de prótesis total; Impresión definitiva para prótesis total; Impresión preliminar para prótesis total; Orientación de rodetes para prótesis total; Prueba de enfilado para prótesis total.",
+  "link": "https://vdmarketingieco-web.github.io/consentimientos/",
+  "lt": "Diligenciar en línea",
+  "pub": "Doctores"
+ },
+ {
+  "cat": "Consentimientos",
+  "q": "¿Cuántos consentimientos tiene el programa?",
+  "alt": "cuantos consentimientos; total consentimientos; especialidades consentimientos",
+  "a": "El programa de los doctores tiene 140 consentimientos, organizados en: Higiene Oral, Odontología General, Cirugía Oral y Maxilofacial, Endodoncia, Odontopediatría, Ortodoncia · Aparato de Retención, Ortodoncia, Ortodoncia · Ortodoncia con Alineadores, Ortodoncia · Ortodoncia Correctiva, Ortodoncia · Ortodoncia Preventiva, Periodoncia, Rehabilitación Oral · Carillas, Rehabilitación Oral, Rehabilitación Oral · Coronas, Rehabilitación Oral · Incrustaciones Dentales, Rehabilitación Oral · Núcleo, Rehabilitación Oral · Placa Neuromiorrelajante, Rehabilitación Oral · Poste Fibra de Vidrio, Rehabilitación Oral · Prótesis Fija, Rehabilitación Oral · Prótesis Removible, Rehabilitación Oral · Prótesis Sobredentaduras - Implantosoportadas, Rehabilitación Oral · Prótesis Sobreimplantes, Rehabilitación Oral · Prótesis Total. Radiología tiene su programa aparte con 2 consentimientos.",
+  "link": "https://vdmarketingieco-web.github.io/consentimientos/",
+  "lt": "Abrir programa de consentimientos",
+  "pub": "Doctores"
+ },
+ {
+  "cat": "Consentimientos",
+  "q": "¿Qué consentimientos tiene radiología?",
+  "alt": "consentimientos radiologia lista; codigo consentimiento radiologia; ieco-ft-06",
+  "a": "Radiología tiene 2 consentimientos: Toma de ayudas diagnósticas (IECO-FT-06.01.01) y Toma de fotografías y modelos de estudio (IECO-FT-06.01.10).",
+  "link": "https://vdmarketingieco-web.github.io/consentimientos/radiologia/",
+  "lt": "Abrir consentimientos de radiología",
+  "pub": "Radiología"
+ },
+ {
+  "cat": "Plantillas",
+  "q": "¿Qué procedimientos tiene la plantilla de Odontología General?",
+  "alt": "plantilla Odontología General; evoluciones Odontología General; IECO-FT-05.01.10; procedimientos plantilla",
+  "a": "La plantilla de evoluciones de Odontología General (IECO-FT-05.01.10) tiene 15 procedimientos: Consulta de primera vez; Consulta de control; Consulta prioritaria; Educación en salud oral; Profilaxis; Control de placa; Aplicación de flúor en barniz; Sellantes; Detartraje; Resina; Pulpectomía; Exodoncia; Lectura radiografía periapical; Lectura radiografía panorámica; Prótesis mucosoportada.",
+  "link": "https://vdmarketingieco-web.github.io/consentimientos/plantillas/",
+  "lt": "Abrir plantillas de evolución",
+  "pub": "Doctores"
+ },
+ {
+  "cat": "Plantillas",
+  "q": "¿Qué procedimientos tiene la plantilla de Odontopediatría?",
+  "alt": "plantilla Odontopediatría; evoluciones Odontopediatría; IECO-FT-07.01.03; procedimientos plantilla",
+  "a": "La plantilla de evoluciones de Odontopediatría (IECO-FT-07.01.03) tiene 16 procedimientos: Consulta de primera vez; Consulta de control; Educación en salud oral; Profilaxis; Control de placa; Aplicación de flúor en barniz; Sellantes; Detartraje; Resina; Pulpectomía - pulpotomía; Exodoncia; Lectura radiografía periapical; Lectura radiografía panorámica; Aparato funcional o mantenedor de espacio; Forma plástica; Corona de acero.",
+  "link": "https://vdmarketingieco-web.github.io/consentimientos/plantillas/",
+  "lt": "Abrir plantillas de evolución",
+  "pub": "Doctores"
+ },
+ {
+  "cat": "Plantillas",
+  "q": "¿Qué procedimientos tiene la plantilla de Cirugía Oral y Maxilofacial?",
+  "alt": "plantilla Cirugía Oral y Maxilofacial; evoluciones Cirugía Oral y Maxilofacial; IECO-FT-07.01.04; procedimientos plantilla",
+  "a": "La plantilla de evoluciones de Cirugía Oral y Maxilofacial (IECO-FT-07.01.04) tiene 12 procedimientos: Consulta de primera vez; Consulta de control; Exodoncia; Lectura radiografía periapical; Lectura radiografía panorámica; Alveolectomía; Cierre de fístula o comunicación oroantral; Implante; Segunda fase de implante; Plastia de frenillo; Regularización de reborde; Plastia periodontal.",
+  "link": "https://vdmarketingieco-web.github.io/consentimientos/plantillas/",
+  "lt": "Abrir plantillas de evolución",
+  "pub": "Doctores"
+ },
+ {
+  "cat": "Sedes",
+  "q": "¿Cuáles son las sedes de IECO?",
+  "alt": "sedes; sucursales; donde quedan; clinicas ieco; puntos de atencion",
+  "a": "IECO tiene las sedes Américas, Calle 80, Calle 96, Cedritos, Clínica Colombia y Soacha, además de la sede Administrativa.",
+  "link": "",
+  "lt": "",
+  "pub": "Todos"
+ },
+ {
+  "cat": "Convenios",
+  "q": "¿Qué convenios atiende el call center?",
+  "alt": "convenios; eps; sanitas; aliansalud; nueva eps; particulares; que eps atienden",
+  "a": "El call center agenda citas de Sanitas, Aliansalud, Nueva EPS y Particulares, confirma citas asignadas y da información de radiología oral. Recuerde que la urgencia no aplica para todos los convenios.",
+  "link": "",
+  "lt": "",
+  "pub": "Call center, Recepción"
+ },
+ {
+  "cat": "WhatsApp",
+  "q": "¿Cuáles son las opciones del menú de WhatsApp?",
+  "alt": "menu whatsapp; opciones bot; numero opcion; opcion sanitas; opcion radiologia; cancelar cita whatsapp; opcion whatsapp nueva eps; opcion whatsapp sanitas; opcion whatsapp aliansalud; opcion whatsapp radiologia; que numero marca",
+  "a": "Opciones del bot de WhatsApp: 1 Cancelación de citas, 4 Radiología, 6 Sanitas Soacha, 7 Nueva EPS, 8 Aliansalud y 10 Sanitas Bogotá. Los demás trámites también se reciben por el bot.",
+  "link": "",
+  "lt": "",
   "pub": "Call center"
+ },
+ {
+  "cat": "Procesos",
+  "q": "¿Dónde están los procedimientos de la Central de Llamadas?",
+  "alt": "procedimiento asignacion citas; protocolo de bienvenida; contingencia; auditoria llamadas; pbs; evento",
+  "a": "Están en el módulo \"4. Atención al Usuario\", subproceso Central de Llamadas: asignación de citas PBS, particular, evento y contingencia; auditoría de calidad de llamadas y chats; y protocolo de bienvenida, con sus matrices y formatos en Excel.",
+  "link": "",
+  "lt": "",
+  "pub": "Call center"
+ },
+ {
+  "cat": "Procesos",
+  "q": "¿Qué procedimientos tiene el SIAU?",
+  "alt": "siau; atencion al usuario; buzon de sugerencias; encuesta de satisfaccion; custodia de pertenencias; asociacion de usuarios",
+  "a": "El subproceso SIAU (módulo \"4. Atención al Usuario\") incluye: asociación de usuarios, custodia de pertenencias, experiencia del usuario, encuestas de satisfacción, información y orientación, y buzón de sugerencias, cada uno con sus formatos.",
+  "link": "",
+  "lt": "",
+  "pub": "Recepción, Administrativo"
+ },
+ {
+  "cat": "Remisiones",
+  "q": "¿Cómo registro un paciente remitido por un doctor externo?",
+  "alt": "remision; remitido; referido; qr recepcion; doctor externo; quien lo remitio",
+  "a": "En recepción hay un QR único que abre un formulario corto de Microsoft Forms. El paciente (o recepción) lo escanea y elige en la lista qué doctor lo remitió.",
+  "link": "",
+  "lt": "",
+  "pub": "Recepción"
+ },
+ {
+  "cat": "Marca",
+  "q": "¿Cómo debo usar el logo de IECO?",
+  "alt": "logo; uso del logo; manual de marca; tamaño logo; donde va el logo",
+  "a": "Según el Manual del buen uso del logo: va en la esquina superior derecha de los documentos, con un ancho mínimo de 2,5 cm impreso y al menos 1 cm libre alrededor. Solo se usa en gris, azul claro, negro o blanco, y sobre colores de la paleta oficial. Piezas publicitarias requieren aprobación de Gerencia.",
+  "link": "",
+  "lt": "",
+  "pub": "Administrativo"
+ },
+ {
+  "cat": "Marca",
+  "q": "¿Cuáles son los colores y la letra oficiales de IECO?",
+  "alt": "colores ieco; paleta; pantone; tipografia; fuente; letra oficial",
+  "a": "Paleta primaria: azul claro Pantone 544U, amarillo Pantone 1205U y gris carbón Pantone 5405U; secundaria: crema Pantone 2330U. Tipografía: DIN 2014 para texto y Athelas para títulos.",
+  "link": "",
+  "lt": "",
+  "pub": "Administrativo"
+ },
+ {
+  "cat": "Sistemas",
+  "q": "¿Cuándo se hacen los mantenimientos de equipos?",
+  "alt": "mantenimiento; mantenimiento preventivo; cronograma mantenimiento; sillas; cableado; computadores",
+  "a": "Sistemas programa una jornada de mantenimiento por sede (cómputo, cableado y sillas), después del cierre, entre semana o sábado según la sede. Se avisa con anticipación.",
+  "link": "",
+  "lt": "",
+  "pub": "Todos"
+ },
+ {
+  "cat": "Sistemas",
+  "q": "¿Qué se firma cuando me entregan un computador?",
+  "alt": "entrega de equipo; acta de entrega; asignacion de equipo; portatil nuevo; acta computador",
+  "a": "Se firma el Acta de asignación de equipos de cómputo (IECO-AC-13.01.01), donde quedan la marca, serie, características y periféricos del equipo, y las firmas de quien recibe y quien entrega.",
+  "link": "",
+  "lt": "",
+  "pub": "Administrativo, Sistemas"
  }
 ]

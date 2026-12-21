@@ -224,6 +224,8 @@ main.wrap, header.band, footer.credit { position: relative; z-index: 1; }
 
 <main class="wrap chatw">
   <div class="card">
+    <span class="lbl">Mi área</span>
+    <div class="cats" id="areas" style="margin:8px 0 14px"></div>
     <div class="log" id="log" aria-live="polite"></div>
     <form class="ask" id="ask" autocomplete="off">
       <input id="inp" type="text" placeholder="Escriba su pregunta… Ej.: ¿cómo lleno un consentimiento?" aria-label="Escriba su pregunta">
@@ -253,7 +255,11 @@ const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase
 const SYN = { diligenciar: "llenar", diligencio: "llenar", diligenciado: "llenar", lleno: "llenar", llena: "llenar", llenado: "llenar", rellenar: "llenar", nino: "menor", nina: "menor", hijo: "menor", firmo: "firmar", firma: "firmar" };
 const toks0 = s => norm(s).replace(/[^a-z0-9ñ ]/g, " ").split(/\s+/).filter(w => w && !STOP.has(w)).map(w => SYN[w] || w).map(w => w.length > 4 ? w.replace(/(es|s)$/, "") : w);
 const toks = toks0;
-let KB = [], DF = {}, N = 1;
+let KB = [], DF = {}, N = 1, AREA = "Todas";
+const AREAS = ["Todas", "Doctores", "Radiología", "Call center", "Recepción", "Administrativo", "Sistemas"];
+const pubs = e => String(e.pub || "Todos").split(",").map(s => s.trim());
+const inArea = e => AREA === "Todas" || pubs(e).some(p => p === AREA || p === "Todos");
+const VIS = () => KB.filter(inArea);
 function prep() {
   N = KB.length;
   for (const e of KB) {
@@ -273,7 +279,7 @@ function score(e, qt) {
 }
 function search(q) {
   const qt = toks(q); if (!qt.length) return [];
-  return KB.map(e => [score(e, qt), e]).filter(x => x[0] > 0).sort((a, b) => b[0] - a[0]);
+  return VIS().map(e => [score(e, qt), e]).filter(x => x[0] > 0).sort((a, b) => b[0] - a[0]);
 }
 function add(html, who) {
   const d = document.createElement("div"); d.className = "m " + who;
@@ -288,20 +294,26 @@ function answer(e, rel) {
 function ask(q) {
   q = q.trim(); if (!q) return;
   add(esc(q), "u");
+  const ex = KB.find(e => e.q === q);
+  if (ex) { setTimeout(() => answer(ex, []), 250); return; }
   const r = search(q);
   setTimeout(() => {
     if (r.length && r[0][0] >= 0.45) answer(r[0][1], r.slice(1, 4).filter(x => x[0] >= 0.3).map(x => x[1]));
     else if (r.length && r[0][0] >= 0.2) add(`No estoy seguro de haber entendido. ¿Se refiere a alguna de estas?${sugs(r.slice(0, 4).map(x => x[1]))}`, "a");
+    else if (AREA !== "Todas" && search.length) { const keep = AREA; AREA = "Todas"; const r2 = search(q); AREA = keep; if (r2.length && r2[0][0] >= 0.45) add(`En <b>${esc(AREA)}</b> no lo tengo, pero en otra área encontré esto:${sugs(r2.slice(0, 3).map(x => x[1]))}`, "a"); else add(`Todavía no tengo esa información. Puede escribir la pregunta con otras palabras o comunicarse con Sistemas: sistemas@ieco.com.co.`, "a"); }
     else add(`Todavía no tengo esa información. Puede escribir la pregunta con otras palabras o comunicarse con Sistemas: sistemas@ieco.com.co.`, "a");
   }, 250);
 }
 $("ask").addEventListener("submit", e => { e.preventDefault(); ask($("inp").value); $("inp").value = ""; $("inp").focus(); });
 fetch("kb.json").then(r => r.json()).then(j => {
   KB = j; prep();
-  const cats = [...new Set(KB.map(e => e.cat))];
-  $("cats").innerHTML = cats.map(c => `<button type="button" class="chip" data-c="${esc(c)}">${esc(c)}</button>`).join("");
-  $("cats").onclick = ev => { const b = ev.target.closest(".chip"); if (!b) return; add(`Estas son las preguntas de <b>${esc(b.dataset.c)}</b>:${sugs(KB.filter(e => e.cat === b.dataset.c))}`, "a"); };
-  add(`¡Hola! Soy Nali IA, la asistente de IECO. Pregúnteme sobre consentimientos, plantillas, firmas, horarios, urgencias, agendamiento, radiología o soporte de sistemas.${sugs(KB.slice(0, 3))}`, "a");
+  const drawCats = () => { const cats = [...new Set(VIS().map(e => e.cat))]; $("cats").innerHTML = cats.map(c => `<button type="button" class="chip" data-c="${esc(c)}">${esc(c)}</button>`).join(""); };
+  const drawAreas = () => { $("areas").innerHTML = AREAS.map(a => `<button type="button" class="chip" data-a="${esc(a)}" aria-pressed="${a === AREA}">${a === "Todas" ? "Todas las áreas" : esc(a)}</button>`).join(""); };
+  drawAreas(); drawCats();
+  $("areas").onclick = ev => { const b = ev.target.closest(".chip"); if (!b) return; AREA = b.dataset.a; drawAreas(); drawCats();
+    add(AREA === "Todas" ? "Listo, ahora busco en todas las áreas." : `Listo, ahora respondo para <b>${esc(AREA)}</b>. Algunas preguntas:${sugs(VIS().filter(e => !pubs(e).includes("Todos")).slice(0, 4))}`, "a"); };
+  $("cats").onclick = ev => { const b = ev.target.closest(".chip"); if (!b) return; add(`Estas son las preguntas de <b>${esc(b.dataset.c)}</b>:${sugs(VIS().filter(e => e.cat === b.dataset.c))}`, "a"); };
+  add(`¡Hola! Soy Nali IA, la asistente de IECO. Elija su área arriba (o deje "Todas las áreas") y pregúnteme lo que necesite.${sugs(KB.slice(0, 3))}`, "a");
 }).catch(() => add("No pude cargar la información. Revise la conexión a internet.", "a"));
 </script>
 </body>
