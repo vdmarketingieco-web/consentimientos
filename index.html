@@ -187,6 +187,15 @@ dd.miss { color: var(--err); font-weight: 500; }
 main.wrap, header.band, footer.credit { position: relative; z-index: 1; }
 @media (prefers-reduced-motion: reduce) { .neon i, .neon i::after, .neon b, .neon s { animation: none; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.plant { padding-block: 0 44px; }
+.plant .box { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; display: grid; gap: 14px; }
+.plant h2 { margin: 0; font: 600 1.15rem/1.2 var(--display); }
+.plant p { margin: 0; color: var(--muted); font-size: .9rem; }
+.plant .list { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+.plant a.pl { display: grid; gap: 4px; text-decoration: none; color: var(--fg); border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: 8px; padding: 12px 14px; background: var(--bg); }
+.plant a.pl:hover { background: var(--brand-soft); }
+.plant a.pl b { font: 600 1rem/1.2 var(--display); }
+.plant a.pl small { color: var(--muted); font-size: .8rem; }
 </style>
 </head>
 <body>
@@ -289,9 +298,21 @@ main.wrap, header.band, footer.credit { position: relative; z-index: 1; }
     <button class="go" id="go" type="button">Descargar consentimiento</button>
     <div class="msg" id="msg" role="status" aria-live="polite"></div>
     <button class="ghost" id="nuevo" type="button">Nuevo paciente (limpiar datos del paciente)</button>
-    <p class="note">Los campos con <span style="color:var(--err)">*</span> son obligatorios. Los datos del paciente no se guardan ni se envían: el documento se arma en este equipo.</p>
+    <p class="note">Los campos con <span style="color:var(--err)">*</span> son obligatorios. Los datos del paciente no se guardan ni se envían: el documento se arma en este equipo y, al descargarlo, se borran del formulario.</p>
   </aside>
 </main>
+
+<section class="wrap plant" aria-labelledby="hpl">
+  <div class="box">
+    <h2 id="hpl">Plantillas de evoluciones</h2>
+    <p>Descargue la plantilla en PDF y llénela en Adobe Acrobat Reader. Los textos en gris son indicaciones y desaparecen al escribir.</p>
+    <div class="list">
+      <a class="pl" href="plantillas/IECO-FT-05.01.10_Plantillas_evoluciones_Odontologia_General.pdf" download><b>Odontología General</b><small>IECO-FT-05.01.10 · PDF para llenar</small></a>
+      <a class="pl" href="plantillas/IECO-FT-07.01.03_Plantillas_evoluciones_Odontopediatria.pdf" download><b>Odontopediatría</b><small>IECO-FT-07.01.03 · PDF para llenar</small></a>
+      <a class="pl" href="plantillas/IECO-FT-07.01.04_Plantillas_evoluciones_Cirugia_Oral_Maxilofacial.pdf" download><b>Cirugía Oral y Maxilofacial</b><small>IECO-FT-07.01.04 · PDF para llenar</small></a>
+    </div>
+  </div>
+</section>
 
 <footer class="credit">
   <div class="wrap">
@@ -728,8 +749,8 @@ $("go").onclick = async () => {
     const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
     const a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 60000);
-    msg.className = "msg ok"; msg.textContent = `Descargado: ${name}`;
-    $("okDatos").checked = false; update();
+    $("nuevo").onclick();
+    msg.className = "msg ok"; msg.textContent = `Descargado: ${name}. Se borraron los datos del paciente para el siguiente.`;
   } catch (e) {
     msg.className = "msg err"; msg.textContent = "No se pudo generar el PDF. Revise la conexión a internet e inténtelo otra vez.";
   } finally { $("go").disabled = false; }
