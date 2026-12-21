@@ -196,6 +196,13 @@ main.wrap, header.band, footer.credit { position: relative; z-index: 1; }
 .plant a.pl:hover { background: var(--brand-soft); }
 .plant a.pl b { font: 600 1rem/1.2 var(--display); }
 .plant a.pl small { color: var(--muted); font-size: .8rem; }
+.plant .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.pltext { line-height: 2.15; font-size: .92rem; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; min-height: 80px; overflow-wrap: anywhere; }
+.pltext .plin { font: inherit; font-size: .88rem; border: 0; border-bottom: 2px solid var(--brand); background: var(--brand-soft); color: var(--fg); padding: 2px 6px; border-radius: 4px 4px 0 0; margin: 0 2px; max-width: 100%; }
+.pltext .plin::placeholder { color: var(--muted); opacity: .9; font-style: italic; }
+.pltext .plin:focus { outline: 2px solid var(--brand); outline-offset: 1px; }
+.plbtns { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.plbtns .go { flex: 1 1 240px; }
 </style>
 </head>
 <body>
@@ -305,12 +312,22 @@ main.wrap, header.band, footer.credit { position: relative; z-index: 1; }
 <section class="wrap plant" aria-labelledby="hpl">
   <div class="box">
     <h2 id="hpl">Plantillas de evoluciones</h2>
-    <p>Descargue la plantilla en PDF y llénela en Adobe Acrobat Reader. Los textos en gris son indicaciones y desaparecen al escribir.</p>
-    <div class="list">
-      <a class="pl" href="plantillas/IECO-FT-05.01.10_Plantillas_evoluciones_Odontologia_General.pdf" download><b>Odontología General</b><small>IECO-FT-05.01.10 · PDF para llenar</small></a>
-      <a class="pl" href="plantillas/IECO-FT-07.01.03_Plantillas_evoluciones_Odontopediatria.pdf" download><b>Odontopediatría</b><small>IECO-FT-07.01.03 · PDF para llenar</small></a>
-      <a class="pl" href="plantillas/IECO-FT-07.01.04_Plantillas_evoluciones_Cirugia_Oral_Maxilofacial.pdf" download><b>Cirugía Oral y Maxilofacial</b><small>IECO-FT-07.01.04 · PDF para llenar</small></a>
+    <p>Elija la plantilla y el procedimiento y llene los espacios. Los textos en gris son indicaciones de qué escribir. Luego descargue la evolución en PDF o copie el texto para pegarlo en la historia clínica.</p>
+    <div class="grid2">
+      <label class="f"><span>Plantilla</span><select id="plSel"></select></label>
+      <label class="f"><span>Procedimiento</span><select id="plSec"></select></label>
     </div>
+    <div class="pltext" id="plText">Cargando plantillas…</div>
+    <div class="plbtns">
+      <button class="go" id="plPdf" type="button">Descargar evolución en PDF</button>
+      <button class="ghost" id="plCopy" type="button">Copiar texto</button>
+      <button class="ghost" id="plClear" type="button">Limpiar</button>
+    </div>
+    <div class="msg" id="plMsg" role="status" aria-live="polite"></div>
+    <p class="note">Al descargar, los datos escritos se borran para el siguiente paciente. Plantillas completas en blanco (PDF para llenar en Adobe):
+      <a href="plantillas/IECO-FT-05.01.10_Plantillas_evoluciones_Odontologia_General.pdf" download>Odontología General</a> ·
+      <a href="plantillas/IECO-FT-07.01.03_Plantillas_evoluciones_Odontopediatria.pdf" download>Odontopediatría</a> ·
+      <a href="plantillas/IECO-FT-07.01.04_Plantillas_evoluciones_Cirugia_Oral_Maxilofacial.pdf" download>Cirugía Oral y Maxilofacial</a></p>
   </div>
 </section>
 
@@ -757,6 +774,84 @@ $("go").onclick = async () => {
 };
 
 renderList(); renderSigs(); update();
+
+// ---------- plantillas de evoluciones ----------
+let PL = null;
+const plCur = () => PL && PL[$("plSel").value];
+const plSecCur = () => { const p = plCur(); return p && p.secs[+$("plSec").value]; };
+const plMsg = (txt, cls) => { $("plMsg").className = "msg" + (cls ? " " + cls : ""); $("plMsg").textContent = txt; };
+function plFillSecs() { const p = plCur(); $("plSec").innerHTML = p.secs.map((s, i) => `<option value="${i}">${esc(s.t)}</option>`).join(""); plRender(); }
+function plRender() {
+  const s = plSecCur(); if (!s) return;
+  let h = "";
+  for (const k of s.k) {
+    if (typeof k === "string") { h += (/^[.,;:)]/.test(k) ? "" : " ") + esc(k); continue; }
+    if (k.br) { h += "<br>"; continue; }
+    const n = Math.max(8, Math.min(46, (k.ph || "").length + 2));
+    h += ` <input class="plin" data-f="${k.f}" placeholder="${esc(k.ph || "")}" title="${esc(k.ph || "Escriba aquí")}" style="width:${n}ch" aria-label="${esc(k.ph || "Espacio para llenar")}">`;
+  }
+  $("plText").innerHTML = h.trim(); plMsg("");
+}
+function plValues() { const o = {}; for (const el of $("plText").querySelectorAll(".plin")) o[el.dataset.f] = el.value.trim(); return o; }
+function plClear() { for (const el of $("plText").querySelectorAll(".plin")) el.value = ""; }
+function plText() {
+  const s = plSecCur(), val = plValues(); let out = "";
+  for (const k of s.k) {
+    if (typeof k === "string") { out += (/^[.,;:)]/.test(k) ? "" : " ") + k; continue; }
+    if (k.br) { out += "\n"; continue; }
+    out += " " + (val[k.f] || (k.ph ? `[${k.ph}]` : "[____]"));
+  }
+  return out.replace(/ +\n/g, "\n").replace(/\n +/g, "\n").trim();
+}
+fetch("plantillas/plantillas.json").then(r => r.json()).then(j => {
+  PL = j; $("plSel").innerHTML = Object.entries(PL).map(([k, p]) => `<option value="${k}">${esc(p.name)}</option>`).join("");
+  plFillSecs();
+}).catch(() => { $("plText").textContent = "No se pudieron cargar las plantillas. Revise la conexión a internet."; });
+$("plSel").onchange = plFillSecs;
+$("plSec").onchange = plRender;
+$("plText").addEventListener("input", e => { const el = e.target; if (!el.classList.contains("plin")) return; const base = Math.max(8, Math.min(46, el.placeholder.length + 2)); el.style.width = Math.min(70, Math.max(base, el.value.length + 2)) + "ch"; });
+$("plClear").onclick = () => { plClear(); plMsg("Listo para el siguiente paciente.", "ok"); };
+$("plCopy").onclick = async () => {
+  if (!plSecCur()) return;
+  const txt = plText();
+  try { await navigator.clipboard.writeText(txt); }
+  catch (e) { const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
+  plMsg("Texto copiado. Péguelo en la historia clínica.", "ok");
+};
+$("plPdf").onclick = async () => {
+  const p = plCur(), s = plSecCur(); if (!s) return;
+  const val = plValues();
+  if (!Object.values(val).some(Boolean)) { plMsg("Llene al menos un espacio antes de descargar.", "err"); return; }
+  plMsg("Preparando el documento…"); $("plPdf").disabled = true;
+  try {
+    const res = await fetch(`plantillas/${p.file}`); if (!res.ok) throw new Error("pdf");
+    const src = await PDFLib.PDFDocument.load(await res.arrayBuffer());
+    const form = src.getForm(), font = await src.embedFont(PDFLib.StandardFonts.Helvetica);
+    for (const k of s.k) {
+      if (typeof k === "string" || k.br) continue;
+      const v0 = val[k.f]; if (!v0) continue;
+      // reparte el texto entre los renglones del campo según el ancho de cada uno
+      const words = v0.split(/\s+/), parts = k.segs.map(() => ""); let si = 0;
+      for (const w of words) {
+        while (si < k.segs.length - 1 && parts[si] && font.widthOfTextAtSize(parts[si] + " " + w, 8) > k.w[si] - 3) si++;
+        parts[si] = parts[si] ? parts[si] + " " + w : w;
+      }
+      k.segs.forEach((n, i) => { try { if (parts[i]) form.getTextField(n).setText(parts[i]); } catch (e) {} });
+    }
+    form.updateFieldAppearances(font); form.flatten();
+    for (const pg of src.getPages()) pg.node.delete(PDFLib.PDFName.of("Annots"));
+    const out = await PDFLib.PDFDocument.create();
+    const pages = await out.copyPages(src, s.pages); pages.forEach(pg => out.addPage(pg));
+    const bytes = await out.save();
+    const d = new Date(), f2 = n => String(n).padStart(2, "0");
+    const name = `Evolucion - ${fileSafe(p.name)} - ${fileSafe(s.t.replace(/^\d+\.\s*/, ""))} - ${f2(d.getDate())}-${f2(d.getMonth() + 1)}-${d.getFullYear()}.pdf`;
+    const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
+    const a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    plClear(); plMsg(`Descargado: ${name}. Se borraron los datos para el siguiente paciente.`, "ok");
+  } catch (e) { plMsg("No se pudo generar el PDF. Revise la conexión a internet e inténtelo otra vez.", "err"); }
+  finally { $("plPdf").disabled = false; }
+};
 
 // Si el programa está dentro de la página de IECO (Claro), le avisa su alto para que el marco se ajuste solo.
 (function () {
