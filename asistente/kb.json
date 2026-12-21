@@ -1,0 +1,92 @@
+[
+ {
+  "cat": "Consentimientos",
+  "q": "¿Cómo diligencio un consentimiento informado?",
+  "alt": "llenar consentimiento; hacer consentimiento; diligenciar consentimiento en linea; programa de consentimientos; como lleno un consentimiento; llenar un consentimiento; descargar consentimiento; formato de consentimiento",
+  "a": "Entre al programa de consentimientos, busque el consentimiento en el Paso 1 (por nombre o por especialidad), marque los procedimientos, escriba los datos del paciente y del profesional, tome las dos firmas y confirme que revisó los datos. Luego dé clic en \"Descargar consentimiento\".",
+  "link": "https://vdmarketingieco-web.github.io/consentimientos/",
+  "lt": "Abrir programa de consentimientos",
+  "pub": "Doctores"
+ },
+ {
+  "cat": "Consentimientos",
+  "q": "¿Dónde están los consentimientos de radiología?",
+  "alt": "consentimiento rayos x; consentimiento ayudas diagnosticas; consentimiento fotografias modelos de estudio; radiologia",
+  "a": "Radiología tiene su propio programa con dos consentimientos: Toma de ayudas diagnósticas y Toma de fotografías y modelos de estudio. Lo diligencia el auxiliar de radiología.",
+  "link": "https://vdmarketingieco-web.github.io/consentimientos/radiologia/",
+  "lt": "Abrir consentimientos de radiología",
+  "pub": "Radiología"
+ },
+ {
+  "cat": "Plantillas",
+  "q": "¿Cómo lleno una plantilla de evolución?",
+  "alt": "plantillas de evoluciones; evolucion historia clinica; plantilla odontologia general; plantilla odontopediatria; plantilla cirugia",
+  "a": "En la página de plantillas elija la plantilla y el procedimiento, llene los espacios (lo que está en gris es la indicación de qué escribir) y luego descargue la evolución en PDF o copie el texto para pegarlo en la historia clínica.",
+  "link": "https://vdmarketingieco-web.github.io/consentimientos/plantillas/",
+  "lt": "Abrir plantillas de evolución",
+  "pub": "Doctores"
+ },
+ {
+  "cat": "Consentimientos",
+  "q": "¿Se guardan los datos del paciente en el programa?",
+  "alt": "privacidad datos paciente; donde quedan los datos; se envian los datos; seguridad",
+  "a": "No. El documento se arma en el mismo equipo y los datos del paciente no se guardan ni se envían a ningún lado. Al descargar el PDF, los datos del paciente se borran del formulario para el siguiente.",
+  "link": "",
+  "lt": "",
+  "pub": "Todos"
+ },
+ {
+  "cat": "Consentimientos",
+  "q": "¿Cómo guardo mi firma para no repetirla?",
+  "alt": "guardar firma profesional; recordar mis datos; firma guardada",
+  "a": "En el paso de firmas, después de firmar, dé clic en \"Guardar firma\". Para no volver a escribir sus datos, marque \"Recordar mis datos de profesional en este equipo\". Solo queda guardado en ese computador.",
+  "link": "https://vdmarketingieco-web.github.io/consentimientos/",
+  "lt": "Abrir programa de consentimientos",
+  "pub": "Doctores"
+ },
+ {
+  "cat": "Consentimientos",
+  "q": "¿Quién firma si el paciente es menor de edad?",
+  "alt": "menor de edad; acudiente; responsable firma; padre madre firma; persona responsable",
+  "a": "En el paso \"Quién firma\" elija \"Persona responsable\" y escriba el nombre, documento y parentesco de quien firma en nombre del paciente. Su firma reemplaza la del paciente.",
+  "link": "https://vdmarketingieco-web.github.io/consentimientos/",
+  "lt": "Abrir programa de consentimientos",
+  "pub": "Doctores"
+ },
+ {
+  "cat": "Firmas",
+  "q": "¿Cómo configuro la tableta de firmas Huion?",
+  "alt": "tableta de firma no funciona; huion h420x; firmar con lapiz; tableta no firma",
+  "a": "Instale el controlador oficial de Huion para la H420X, active \"Windows Ink\" en el programa de Huion y deje el área de trabajo en pantalla completa. En el programa use el botón \"Firmar en grande\" para firmar con toda la tableta.",
+  "link": "",
+  "lt": "",
+  "pub": "Todos"
+ },
+ {
+  "cat": "Soporte",
+  "q": "La página no carga o se ve una versión vieja",
+  "alt": "no abre; no carga; pagina vieja; no aparece; actualizar pagina; error pagina",
+  "a": "Recargue con Ctrl + F5 o ábrala en una ventana de incógnito (Ctrl + Shift + N). Si sigue sin cargar, revise la conexión a internet y avise a Sistemas.",
+  "link": "",
+  "lt": "",
+  "pub": "Todos"
+ },
+ {
+  "cat": "Soporte",
+  "q": "No se descargó el PDF",
+  "alt": "no descarga; no se descargo; donde quedo el pdf; descarga bloqueada",
+  "a": "Revise la carpeta Descargas del computador y la barra de descargas del navegador. Si el navegador bloqueó la descarga, permítala y vuelva a generar el documento (los datos del paciente se borran al descargar, así que habrá que llenarlos de nuevo).",
+  "link": "",
+  "lt": "",
+  "pub": "Todos"
+ },
+ {
+  "cat": "Soporte",
+  "q": "¿Con quién me comunico para soporte de sistemas?",
+  "alt": "soporte tecnico; ayuda sistemas; contacto sistemas; daño computador; falla equipo",
+  "a": "Comuníquese con el área de Sistemas de IECO al correo sistemas@ieco.com.co o al teléfono 601 241 5533.",
+  "link": "",
+  "lt": "",
+  "pub": "Todos"
+ }
+]
