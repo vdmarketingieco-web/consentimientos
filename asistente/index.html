@@ -301,7 +301,7 @@ fetch("kb.json").then(r => r.json()).then(j => {
   const cats = [...new Set(KB.map(e => e.cat))];
   $("cats").innerHTML = cats.map(c => `<button type="button" class="chip" data-c="${esc(c)}">${esc(c)}</button>`).join("");
   $("cats").onclick = ev => { const b = ev.target.closest(".chip"); if (!b) return; add(`Estas son las preguntas de <b>${esc(b.dataset.c)}</b>:${sugs(KB.filter(e => e.cat === b.dataset.c))}`, "a"); };
-  add(`¡Hola! Soy el asistente de IECO. Pregúnteme sobre consentimientos, plantillas de evolución, firmas o soporte de sistemas.${sugs(KB.slice(0, 3))}`, "a");
+  add(`¡Hola! Soy el asistente de IECO. Pregúnteme sobre consentimientos, plantillas, firmas, horarios, urgencias, agendamiento, radiología o soporte de sistemas.${sugs(KB.slice(0, 3))}`, "a");
 }).catch(() => add("No pude cargar la información. Revise la conexión a internet.", "a"));
 </script>
 </body>
