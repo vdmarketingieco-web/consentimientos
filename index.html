@@ -187,15 +187,6 @@ dd.miss { color: var(--err); font-weight: 500; }
 main.wrap, header.band, footer.credit { position: relative; z-index: 1; }
 @media (prefers-reduced-motion: reduce) { .neon i, .neon i::after, .neon b, .neon s { animation: none; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
-body.modo-pl .only-c { display: none !important; }
-body:not(.modo-pl) .only-p { display: none !important; }
-.chip.pl { border-color: var(--brand); color: var(--brand); font-weight: 600; }
-.chip.pl[aria-pressed="true"] { color: var(--surface); }
-.plbox { display: grid; gap: 10px; }
-.pltext { line-height: 2.15; font-size: .92rem; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; min-height: 80px; overflow-wrap: anywhere; }
-.pltext .plin { font: inherit; font-size: .88rem; border: 0; border-bottom: 2px solid var(--brand); background: var(--brand-soft); color: var(--fg); padding: 2px 6px; border-radius: 4px 4px 0 0; margin: 0 2px; max-width: 100%; }
-.pltext .plin::placeholder { color: var(--muted); opacity: .9; font-style: italic; }
-.pltext .plin:focus { outline: 2px solid var(--brand); outline-offset: 1px; }
 </style>
 </head>
 <body>
@@ -214,34 +205,25 @@ body:not(.modo-pl) .only-p { display: none !important; }
 <main class="wrap">
   <form class="steps" id="frm" autocomplete="off" novalidate>
     <section class="step" aria-labelledby="h1">
-      <h2 id="h1"><span class="n">PASO 1</span>Consentimiento o plantilla</h2>
+      <h2 id="h1"><span class="n">PASO 1</span>Consentimiento</h2>
       <div class="picker">
-        <input type="search" id="q" placeholder="Buscar: corona, exodoncia, control, anestesia, plantilla…" aria-label="Buscar consentimiento o plantilla">
+        <input type="search" id="q" placeholder="Buscar: corona, exodoncia, control, anestesia…" aria-label="Buscar consentimiento">
         <div class="areas" id="areas" role="group" aria-label="Filtrar por especialidad"></div>
         <div class="list" id="list" role="listbox" aria-label="Consentimientos"></div>
       </div>
-      <div class="plbox only-p" id="plWrap">
-        <span class="lbl">Llene los espacios de la evolución</span>
-        <p class="hint" style="margin:0">Los textos en gris son indicaciones de qué escribir y desaparecen al escribir. Luego descargue la evolución en PDF o copie el texto para la historia clínica.</p>
-        <div class="pltext" id="plText"></div>
-        <p class="hint" style="margin:0">Plantillas completas en blanco (PDF para llenar en Adobe):
-          <a href="plantillas/IECO-FT-05.01.10_Plantillas_evoluciones_Odontologia_General.pdf" download>Odontología General</a> ·
-          <a href="plantillas/IECO-FT-07.01.03_Plantillas_evoluciones_Odontopediatria.pdf" download>Odontopediatría</a> ·
-          <a href="plantillas/IECO-FT-07.01.04_Plantillas_evoluciones_Cirugia_Oral_Maxilofacial.pdf" download>Cirugía Oral y Maxilofacial</a></p>
-      </div>
-      <div class="proc only-c" id="procWrap" hidden>
+      <div class="proc" id="procWrap" hidden>
         <span class="lbl req">Procedimientos de este consentimiento</span>
         <p class="hint" style="margin:0">Marque al menos uno y escriba el diente, cuadrante o zona.</p>
         <div class="proc" id="proc"></div>
       </div>
-      <div class="grid only-c">
+      <div class="grid">
         <label class="f"><span class="req">Fecha</span><input type="date" id="fecha"></label>
         <label class="f"><span class="req">Hora</span><input type="time" id="hora"></label>
         <label class="f wide" id="tratWrap"><span class="req">Tratamiento</span><input type="text" id="trat" placeholder="Ej.: Retiro de corona del diente 21"></label>
       </div>
     </section>
 
-    <section class="step only-c" aria-labelledby="h2">
+    <section class="step" aria-labelledby="h2">
       <h2 id="h2"><span class="n">PASO 2</span>Paciente</h2>
       <div class="grid">
         <label class="f wide"><span class="req">Nombre completo</span><input type="text" id="pNom" placeholder="Nombres y apellidos"></label>
@@ -250,7 +232,7 @@ body:not(.modo-pl) .only-p { display: none !important; }
       </div>
     </section>
 
-    <section class="step only-c" aria-labelledby="h3">
+    <section class="step" aria-labelledby="h3">
       <h2 id="h3"><span class="n">PASO 3</span>Quién firma</h2>
       <div class="seg" role="group" aria-label="Quién firma">
         <button type="button" id="fPac" aria-pressed="true">El paciente</button>
@@ -265,7 +247,7 @@ body:not(.modo-pl) .only-p { display: none !important; }
       </div>
     </section>
 
-    <section class="step only-c" aria-labelledby="h4">
+    <section class="step" aria-labelledby="h4">
       <h2 id="h4"><span class="n">PASO 4</span>Profesional</h2>
       <div class="grid">
         <label class="f wide"><span class="req">Nombre del profesional</span><input type="text" id="dNom" placeholder="Nombre como debe aparecer"></label>
@@ -276,7 +258,7 @@ body:not(.modo-pl) .only-p { display: none !important; }
       <label class="check"><input type="checkbox" id="rec"> Recordar mis datos de profesional en este equipo</label>
     </section>
 
-    <section class="step only-c" aria-labelledby="h5">
+    <section class="step" aria-labelledby="h5">
       <h2 id="h5"><span class="n">PASO 5</span>Firmas</h2>
       <p class="hint" style="margin:0">Toque el recuadro blanco para firmar. Las firmas van en la sección AUTORIZACIÓN del consentimiento.</p>
       <div class="slots">
@@ -298,21 +280,16 @@ body:not(.modo-pl) .only-p { display: none !important; }
   <aside class="sum" aria-labelledby="hs">
     <h2 id="hs">Resumen</h2>
     <div class="sel" id="selBox"><b id="selT">Elija un consentimiento</b><span id="selA">En el paso 1</span></div>
-    <dl id="dl" class="only-c"></dl>
-    <div class="resp only-c" id="respBox">
+    <dl id="dl"></dl>
+    <div class="resp" id="respBox">
       <b>Revise antes de descargar</b>
       <span>Es su responsabilidad verificar que los datos del paciente, los procedimientos y las firmas estén correctos antes de descargar y cargar el consentimiento.</span>
       <label><input type="checkbox" id="okDatos"> Revisé los datos y están correctos</label>
     </div>
-    <button class="go only-c" id="go" type="button">Descargar consentimiento</button>
-    <div class="msg only-c" id="msg" role="status" aria-live="polite"></div>
-    <button class="ghost only-c" id="nuevo" type="button">Nuevo paciente (limpiar datos del paciente)</button>
-    <button class="go only-p" id="plPdf" type="button">Descargar evolución en PDF</button>
-    <button class="ghost only-p" id="plCopy" type="button">Copiar texto</button>
-    <div class="msg only-p" id="plMsg" role="status" aria-live="polite"></div>
-    <button class="ghost only-p" id="plClear" type="button">Limpiar (siguiente paciente)</button>
-    <p class="note only-p">Al descargar la evolución, lo escrito se borra para el siguiente paciente. Nada se guarda ni se envía.</p>
-    <p class="note only-c">Los campos con <span style="color:var(--err)">*</span> son obligatorios. Los datos del paciente no se guardan ni se envían: el documento se arma en este equipo y, al descargarlo, se borran del formulario.</p>
+    <button class="go" id="go" type="button">Descargar consentimiento</button>
+    <div class="msg" id="msg" role="status" aria-live="polite"></div>
+    <button class="ghost" id="nuevo" type="button">Nuevo paciente (limpiar datos del paciente)</button>
+    <p class="note">Los campos con <span style="color:var(--err)">*</span> son obligatorios. Los datos del paciente no se guardan ni se envían: el documento se arma en este equipo y, al descargarlo, se borran del formulario.</p>
   </aside>
 </main>
 
@@ -371,8 +348,7 @@ const clean = s => s.replace(/\.$/, "");
 const esc = s => String(s).replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
 const inFrame = window.parent !== window;
 
-let state = { id: null, area: "Todas", firma: "paciente", mode: "autoriza", tried: false, pl: null };
-let PL = null;
+let state = { id: null, area: "Todas", firma: "paciente", mode: "autoriza", tried: false };
 const sigs = { Pac: null, Pro: null };   // { url, ratio }
 
 for (const id of ["pTipo", "rTipo", "dTipo"]) $(id).innerHTML = TIPOS.map(([v, l]) => `<option value="${v}">${v} · ${l}</option>`).join("");
@@ -385,9 +361,8 @@ nowFields(true);
 
 // ---------- selector de consentimiento ----------
 const areaTop = a => a.split(" · ")[0];
-const PLA = "Plantillas de evolución";
-const AREAS = ["Todas", ...new Set(CATALOG.map(c => areaTop(c.area))), PLA];
-$("areas").innerHTML = AREAS.map(a => `<button type="button" class="chip${a === PLA ? " pl" : ""}" data-a="${a}" aria-pressed="${a === "Todas"}">${a}</button>`).join("");
+const AREAS = ["Todas", ...new Set(CATALOG.map(c => areaTop(c.area)))];
+$("areas").innerHTML = AREAS.map(a => `<button type="button" class="chip" data-a="${a}" aria-pressed="${a === "Todas"}">${a}</button>`).join("");
 $("areas").addEventListener("click", e => {
   const b = e.target.closest(".chip"); if (!b) return;
   state.area = b.dataset.a;
@@ -396,34 +371,19 @@ $("areas").addEventListener("click", e => {
 });
 function renderList() {
   const q = norm($("q").value.trim());
-  const items = state.area === PLA ? [] : CATALOG.filter(c => (state.area === "Todas" || areaTop(c.area) === state.area) && (!q || norm(c.title + " " + c.area).includes(q)));
+  const items = CATALOG.filter(c => (state.area === "Todas" || areaTop(c.area) === state.area) && (!q || norm(c.title + " " + c.area).includes(q)));
+  if (!items.length) { $("list").innerHTML = `<div class="empty">No hay consentimientos con ese nombre. Pruebe con otra palabra.</div>`; return; }
   const groups = {};
   for (const c of items) (groups[c.area] ||= []).push(c);
-  let h = Object.entries(groups).map(([a, cs]) =>
+  $("list").innerHTML = Object.entries(groups).map(([a, cs]) =>
     `<div class="grp">${a}</div>` + cs.map(c =>
       `<button type="button" class="doc" role="option" data-id="${c.id}" aria-selected="${c.id === state.id}"><span>${nice(c.title)}</span><small>V${c.ver}</small></button>`).join("")).join("");
-  // plantillas de evolución: en su botón, o al buscar en "Todas"
-  if (PL && (state.area === PLA || (state.area === "Todas" && q))) {
-    for (const [k, p] of Object.entries(PL)) {
-      const ss = p.secs.map((s, i) => [s, i]).filter(([s]) => !q || norm(s.t + " plantilla evolucion " + p.name).includes(q));
-      if (!ss.length) continue;
-      h += `<div class="grp">Plantillas de evolución · ${esc(p.name)}</div>` + ss.map(([s, i]) =>
-        `<button type="button" class="doc" role="option" data-pl="${k}:${i}" aria-selected="${state.pl && state.pl.k === k && state.pl.i === i}"><span>${esc(s.t.replace(/^\d+\.\s*/, ""))}</span><small>${p.code}</small></button>`).join("");
-    }
-  }
-  $("list").innerHTML = h || `<div class="empty">${state.area === PLA && !PL ? "Cargando plantillas…" : "No hay resultados con ese nombre. Pruebe con otra palabra."}</div>`;
 }
 $("q").addEventListener("input", renderList);
 $("list").addEventListener("click", e => {
   const b = e.target.closest(".doc"); if (!b) return;
-  for (const d of $("list").querySelectorAll(".doc")) d.setAttribute("aria-selected", d === b);
-  if (b.dataset.pl) {
-    const [k, i] = b.dataset.pl.split(":"); state.pl = { k, i: +i }; state.id = null;
-    document.body.classList.add("modo-pl"); plRender(); update();
-    return;
-  }
-  state.pl = null; document.body.classList.remove("modo-pl");
   state.id = b.dataset.id;
+  for (const d of $("list").querySelectorAll(".doc")) d.setAttribute("aria-selected", d === b);
   renderDoc(); update();
 });
 
@@ -696,9 +656,8 @@ function markMissing() {
 }
 
 function update() {
-  if (state.pl && PL) { const p = PL[state.pl.k]; $("selT").textContent = p.secs[state.pl.i].t.replace(/^\d+\.\s*/, ""); $("selA").textContent = `Plantilla de evolución · ${p.name}`; return; }
   const c = CATALOG.find(x => x.id === state.id);
-  $("selT").textContent = c ? nice(c.title) : "Elija un consentimiento o plantilla";
+  $("selT").textContent = c ? nice(c.title) : "Elija un consentimiento";
   $("selA").textContent = c ? `${c.area} · V${c.ver}` : "En el paso 1";
   const x = values(), pv = procValues(), n = Object.values(pv.checks).filter(Boolean).length;
   const row = (k, val, req = true) => `<dt>${k}</dt><dd class="${!val && req ? "miss" : ""}">${val ? esc(val) : (req ? "Falta" : "—")}</dd>`;
@@ -778,79 +737,6 @@ $("go").onclick = async () => {
 };
 
 renderList(); renderSigs(); update();
-
-// ---------- plantillas de evoluciones ----------
-const plCur = () => PL && state.pl && PL[state.pl.k];
-const plSecCur = () => { const p = plCur(); return p && p.secs[state.pl.i]; };
-const plMsg = (txt, cls) => { $("plMsg").className = "msg" + (cls ? " " + cls : ""); $("plMsg").textContent = txt; };
-function plRender() {
-  const s = plSecCur(); if (!s) return;
-  let h = "";
-  for (const k of s.k) {
-    if (typeof k === "string") { h += (/^[.,;:)]/.test(k) ? "" : " ") + esc(k); continue; }
-    if (k.br) { h += "<br>"; continue; }
-    const n = Math.max(8, Math.min(70, (k.ph || "").length + 2));
-    h += ` <input class="plin" data-f="${k.f}" placeholder="${esc(k.ph || "")}" title="${esc(k.ph || "Escriba aquí")}" style="width:${n}ch" aria-label="${esc(k.ph || "Espacio para llenar")}">`;
-  }
-  $("plText").innerHTML = h.trim(); plMsg("");
-}
-function plValues() { const o = {}; for (const el of $("plText").querySelectorAll(".plin")) o[el.dataset.f] = el.value.trim(); return o; }
-function plClear() { for (const el of $("plText").querySelectorAll(".plin")) el.value = ""; }
-function plText() {
-  const s = plSecCur(), val = plValues(); let out = "";
-  for (const k of s.k) {
-    if (typeof k === "string") { out += (/^[.,;:)]/.test(k) ? "" : " ") + k; continue; }
-    if (k.br) { out += "\n"; continue; }
-    out += " " + (val[k.f] || (k.ph ? `[${k.ph}]` : "[____]"));
-  }
-  return out.replace(/ +\n/g, "\n").replace(/\n +/g, "\n").trim();
-}
-fetch("plantillas/plantillas.json").then(r => r.json()).then(j => {
-  PL = j; renderList();
-}).catch(() => { $("plText").textContent = "No se pudieron cargar las plantillas. Revise la conexión a internet."; });
-$("plText").addEventListener("input", e => { const el = e.target; if (!el.classList.contains("plin")) return; const base = Math.max(8, Math.min(70, el.placeholder.length + 2)); el.style.width = Math.min(70, Math.max(base, el.value.length + 2)) + "ch"; });
-$("plClear").onclick = () => { plClear(); plMsg("Listo para el siguiente paciente.", "ok"); };
-$("plCopy").onclick = async () => {
-  if (!plSecCur()) return;
-  const txt = plText();
-  try { await navigator.clipboard.writeText(txt); }
-  catch (e) { const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
-  plMsg("Texto copiado. Péguelo en la historia clínica.", "ok");
-};
-$("plPdf").onclick = async () => {
-  const p = plCur(), s = plSecCur(); if (!s) return;
-  const val = plValues();
-  if (!Object.values(val).some(Boolean)) { plMsg("Llene al menos un espacio antes de descargar.", "err"); return; }
-  plMsg("Preparando el documento…"); $("plPdf").disabled = true;
-  try {
-    const res = await fetch(`plantillas/${p.file}`); if (!res.ok) throw new Error("pdf");
-    const src = await PDFLib.PDFDocument.load(await res.arrayBuffer());
-    const form = src.getForm(), font = await src.embedFont(PDFLib.StandardFonts.Helvetica);
-    for (const k of s.k) {
-      if (typeof k === "string" || k.br) continue;
-      const v0 = val[k.f]; if (!v0) continue;
-      // reparte el texto entre los renglones del campo según el ancho de cada uno
-      const words = v0.split(/\s+/), parts = k.segs.map(() => ""); let si = 0;
-      for (const w of words) {
-        while (si < k.segs.length - 1 && parts[si] && font.widthOfTextAtSize(parts[si] + " " + w, 8) > k.w[si] - 3) si++;
-        parts[si] = parts[si] ? parts[si] + " " + w : w;
-      }
-      k.segs.forEach((n, i) => { try { if (parts[i]) form.getTextField(n).setText(parts[i]); } catch (e) {} });
-    }
-    form.updateFieldAppearances(font); form.flatten();
-    for (const pg of src.getPages()) pg.node.delete(PDFLib.PDFName.of("Annots"));
-    const out = await PDFLib.PDFDocument.create();
-    const pages = await out.copyPages(src, s.pages); pages.forEach(pg => out.addPage(pg));
-    const bytes = await out.save();
-    const d = new Date(), f2 = n => String(n).padStart(2, "0");
-    const name = `Evolucion - ${fileSafe(p.name)} - ${fileSafe(s.t.replace(/^\d+\.\s*/, ""))} - ${f2(d.getDate())}-${f2(d.getMonth() + 1)}-${d.getFullYear()}.pdf`;
-    const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
-    const a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 60000);
-    plClear(); plMsg(`Descargado: ${name}. Se borraron los datos para el siguiente paciente.`, "ok");
-  } catch (e) { plMsg("No se pudo generar el PDF. Revise la conexión a internet e inténtelo otra vez.", "err"); }
-  finally { $("plPdf").disabled = false; }
-};
 
 // Si el programa está dentro de la página de IECO (Claro), le avisa su alto para que el marco se ajuste solo.
 (function () {
