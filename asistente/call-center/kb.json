@@ -1,0 +1,92 @@
+[
+ {
+  "cat": "Horarios",
+  "q": "¿Cuál es el horario de atención de IECO?",
+  "alt": "a que hora cierran; hasta que hora atienden; horario; hora de cierre; atienden tarde",
+  "a": "IECO atiende entre semana hasta las 6:00 p. m.",
+  "link": "",
+  "lt": "",
+  "pub": "Call center"
+ },
+ {
+  "cat": "Horarios",
+  "q": "¿Hasta qué hora responde el bot de WhatsApp?",
+  "alt": "chat whatsapp hora; bot whatsapp cierra; chats se cortan; hasta que hora entran chats",
+  "a": "El bot de WhatsApp corta la entrada de chats a las 5:30 p. m. para que las asesoras alcancen a cerrar los chats abiertos antes de las 6:00 p. m.",
+  "link": "",
+  "lt": "",
+  "pub": "Call center"
+ },
+ {
+  "cat": "Urgencias",
+  "q": "¿Qué se atiende como urgencia?",
+  "alt": "urgencia odontologica; paciente con dolor; inflamacion; sangrado; cita de urgencia; urgencias convenios",
+  "a": "La urgencia en IECO atiende solo dolor, inflamación y sangrado, y no aplica para todos los convenios: verifique el convenio del paciente. Para cualquier otro tratamiento el paciente debe agendar cita.",
+  "link": "",
+  "lt": "",
+  "pub": "Call center"
+ },
+ {
+  "cat": "Agendamiento",
+  "q": "¿Cuándo pido la actualización de datos al paciente?",
+  "alt": "actualizar datos paciente; actualizacion de datos; pedir datos; control; primera vez",
+  "a": "La actualización de datos se pide solo en citas de primera vez. En los controles no se pide, porque demora el proceso.",
+  "link": "",
+  "lt": "",
+  "pub": "Call center"
+ },
+ {
+  "cat": "Radiología",
+  "q": "¿Dónde se hacen las tomografías (TAC) de cara o senos paranasales?",
+  "alt": "tac; tomografia; tomografia craneofacial; senos paranasales; donde hacen tomografia; sede calle 96",
+  "a": "Las tomografías (TAC) de cara y senos paranasales (craneofacial) se hacen únicamente en la sede Calle 96.",
+  "link": "",
+  "lt": "",
+  "pub": "Call center"
+ },
+ {
+  "cat": "Radiología",
+  "q": "¿Soacha tiene tarifa diferente en radiología?",
+  "alt": "precio soacha; tarifa especial soacha; panoramica soacha; periapical soacha; valor radiografia soacha; cuanto vale panoramica soacha; cuanto cuesta panoramica soacha",
+  "a": "Sí. La radiografía panorámica y la RX periapical tienen tarifa especial solo para la sede Soacha. Consulte el valor en la lista de tarifas de radiología 2026.",
+  "link": "",
+  "lt": "",
+  "pub": "Call center"
+ },
+ {
+  "cat": "Radiología",
+  "q": "¿Qué columnas de precio tiene la lista de tarifas de radiología?",
+  "alt": "tarifas radiologia; precios radiologia; lista de precios; particular; pbs; medisanitas; colsanitas",
+  "a": "La lista de tarifas de radiología 2026 tiene cuatro columnas de precio: Particular, PBS, Medisanitas RX y Colsanitas RX. Busque el servicio y tome el valor de la columna que corresponda al paciente.",
+  "link": "",
+  "lt": "",
+  "pub": "Call center"
+ },
+ {
+  "cat": "Mensajes",
+  "q": "¿Cómo escribo los mensajes a los pacientes?",
+  "alt": "redactar mensaje whatsapp; ortografia mensajes; nombre eps mayuscula; tildes; escribir chat",
+  "a": "Escriba los nombres de las EPS con mayúscula inicial (por ejemplo, Sanitas, no SANITAS ni sanitas) y revise bien las tildes antes de enviar.",
+  "link": "",
+  "lt": "",
+  "pub": "Call center"
+ },
+ {
+  "cat": "Soporte",
+  "q": "Wolkvox, el computador o la diadema no funcionan",
+  "alt": "wolkvox no abre; no entran llamadas; diadema no funciona; no me escuchan; computador lento; falla equipo; soporte",
+  "a": "Avise de inmediato a Sistemas al correo sistemas@ieco.com.co o al 601 241 5533, y diga qué falla (Wolkvox, diadema, internet o computador) y desde qué puesto.",
+  "link": "",
+  "lt": "",
+  "pub": "Call center"
+ },
+ {
+  "cat": "Soporte",
+  "q": "La página no carga o se ve una versión vieja",
+  "alt": "no abre; no carga; pagina vieja; no aparece; actualizar pagina; error pagina",
+  "a": "Recargue con Ctrl + F5 o ábrala en una ventana de incógnito (Ctrl + Shift + N). Si sigue sin cargar, revise la conexión a internet y avise a Sistemas.",
+  "link": "",
+  "lt": "",
+  "pub": "Call center"
+ }
+]
